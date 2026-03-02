@@ -1,0 +1,39 @@
+@use '../../scss/common';
+
+:host {
+  @include common.layout-block();
+}
+/* จัดระเบียบ Navigation ให้สมดุล 3-2 */
+.app-cmp-nav {
+  display: flex !important;
+  flex-wrap: wrap !important; /* สั่งให้ขึ้นบรรทัดใหม่ได้ */
+  justify-content: center !important; /* จัดปุ่มให้อยู่กึ่งกลาง */
+  gap: 10px !important; /* ระยะห่างระหว่างปุ่ม */
+  padding: 0;
+  list-style: none;
+
+  li {
+    /* แถวแรก: 3 ปุ่ม (แบ่งพื้นที่คนละประมาณ 30%) */
+    /* แถวสอง: 2 ปุ่ม (จะถูก justify-content: center จัดให้อยู่กลางแถวเอง) */
+    flex: 0 1 calc(33.33% - 10px);
+    min-width: 150px; /* กำหนดขนาดขั้นต่ำไม่ให้ปุ่มเบียดกันเกินไป */
+
+    a {
+      display: flex;
+      flex-direction: column; /* ไอคอนอยู่บน ตัวหนังสืออยู่ล่าง (ถ้าชอบแบบเดิมให้ลบบรรทัดนี้) */
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 10px;
+      text-decoration: none;
+    }
+  }
+}
+
+/* ปรับแต่งสำหรับมือถือ (ถ้าจอแคบมากให้เรียง 1-1-1-1-1) */
+@media (max-width: 500px) {
+  .app-cmp-nav li {
+    flex: 0 1 100%;
+  }
+}
